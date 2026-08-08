@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://megasena.caza85imoveis.com.br/sitemap.xml
