@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulte os concursos recentes da Mega-Sena, as dezenas sorteadas e as premiações informadas.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#052e16">
+  <link rel="canonical" href="https://megasena.caza85imoveis.com.br/resultados/">
+  <title>Resultados da Mega-Sena | Mega-Sena Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+    body { font-family: Inter, system-ui, sans-serif; }
+    .article h2 { margin-top:2rem; font-size:1.45rem; line-height:1.25; font-weight:900; color:#0f172a; }
+    .article h3 { margin-top:1.35rem; font-size:1.05rem; font-weight:900; color:#1e293b; }
+    .article p { margin-top:.85rem; line-height:1.75; color:#475569; }
+    .article ul { margin-top:.85rem; padding-left:1.3rem; color:#475569; }
+    .article li { margin-top:.45rem; line-height:1.65; }
+    .number-ball { width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#16a34a;color:white;font-weight:900; }
+    .article a { color:#15803d; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+    .article ul { list-style:disc; }
+    .article ol { list-style:decimal; margin-top:.85rem; padding-left:1.3rem; color:#475569; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; margin-top:1rem; border-collapse:collapse; font-size:.9rem; }
+    th,td { border:1px solid #e2e8f0; padding:.75rem; text-align:left; }
+    th { background:#f8fafc; color:#334155; }
+    tr.highlight td { background:#f0fdf4; color:#14532d; font-weight:800; }
+    .callout { margin-top:1.25rem; border-radius:1rem; border:1px solid #bbf7d0; background:#f0fdf4; padding:1rem; }
+    .article .callout p { color:#14532d; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800">
+  <nav class="border-b border-slate-200 bg-white" aria-label="Navegação principal"></nav>
+  <main class="mx-auto max-w-5xl px-4 py-8">
+    <header class="rounded-3xl bg-slate-900 px-6 py-8 text-white shadow-xl sm:px-10 sm:py-12">
+      <p class="text-xs font-black uppercase tracking-[.2em] text-green-300">Dados recentes</p>
+      <h1 class="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">Últimos concursos e premiações</h1>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">Os 10 concursos mais recentes, consultados na CAIXA ou em um espelho público quando ela não responde.</p>
+    </header>
+
+    <section class="mt-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><h2 class="text-xl font-black text-slate-900">Concursos recentes</h2><p id="results-status" class="mt-1 text-sm text-slate-500" aria-live="polite">Carregando dados...</p></div>
+        <button id="refresh-results" type="button" class="rounded-xl bg-green-700 px-4 py-2 text-sm font-black text-white hover:bg-green-800 disabled:opacity-50">Atualizar</button>
+      </div>
+      <div id="results-list" class="mt-6 space-y-4"></div>
+      <div id="results-error" class="mt-6 hidden rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950">Não foi possível carregar os concursos agora. Tente novamente mais tarde ou consulte o <a class="font-bold underline" href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx" rel="nofollow noopener" target="_blank">portal Loterias CAIXA</a>.</div>
+      <p class="mt-6 text-xs leading-relaxed text-slate-500">Os dados têm caráter informativo. Para conferência definitiva, consulte o portal oficial das Loterias CAIXA.</p>
+    </section>
+  </main>
+  <footer class="mt-12 border-t border-slate-800 bg-slate-950 text-slate-300">
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div><p class="font-black text-white">Mega-Sena Pro</p><p class="mt-2 text-sm leading-relaxed">Ferramenta independente, informativa e estatística. Não realiza apostas, não vende bilhetes e não possui vínculo oficial com a Caixa Econômica Federal ou com as Loterias CAIXA.</p></div>
+        <div class="flex flex-wrap content-start gap-x-4 gap-y-2 text-sm font-bold">
+          <a class="hover:text-white" href="/sobre/">Sobre</a><a class="hover:text-white" href="/contato/">Contato</a><a class="hover:text-white" href="/termos/">Termos</a><a class="hover:text-white" href="/privacidade/">Privacidade</a><a class="hover:text-white" href="/jogo-responsavel/">Jogo responsável</a>
+        </div>
+      </div>
+      <div class="mt-6 border-t border-slate-800 pt-5 text-xs"><p>Criado por Bonisengna — 2026</p><p class="mt-2 text-slate-400">Somente para maiores de 18 anos. Resultados anteriores não garantem resultados futuros.</p></div>
+    </div>
+  </footer>
+  <script defer src="/site-header.js"></script>
+  <script>
+(() => {
+  'use strict';
+  const CACHE_KEY = 'mega_pro_resultados_v1';
+  const TOTAL = 10;
+  const list = document.getElementById('results-list');
+  const status = document.getElementById('results-status');
+  const error = document.getElementById('results-error');
+  const button = document.getElementById('refresh-results');
+
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const money = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  function normalize(d) {
+    const numbers = [...new Set((d?.listaDezenas || d?.dezenas || []).map(Number))].sort((a, b) => a - b);
+    const contest = Number(d?.numero || d?.concurso);
+    if (!contest || numbers.length !== 6 || numbers.some((n) => !(n >= 1 && n <= 60))) return null;
+    return {
+      contest, numbers,
+      date: d.dataApuracao || d.data || 'data não informada',
+      accumulated: Boolean(d.acumulado ?? d.acumulou),
+      prizes: (d.listaRateioPremio || d.premiacoes || []).map((p, i) => ({
+        label: ['Sena', 'Quina', 'Quadra'][Number(p.faixa || i + 1) - 1] || p.descricaoFaixa || p.descricao || '',
+        winners: Number(p.numeroDeGanhadores ?? p.ganhadores ?? 0),
+        value: Number(p.valorPremio ?? 0)
+      }))
+    };
+  }
+
+  async function getJson(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const r = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller.signal });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  // Sem número, busca o concurso mais recente.
+  async function getContest(contest) {
+    const urls = contest
+      ? [`/api/caixa/megasena/${contest}`, `/api/espelho/megasena/${contest}`]
+      : ['/api/caixa/megasena', '/api/espelho/megasena/latest'];
+    for (const url of urls) {
+      try {
+        const item = normalize(await getJson(url));
+        if (item && (!contest || item.contest === contest)) return item;
+      } catch { /* tenta a próxima fonte */ }
+    }
+    return null;
+  }
+
+  function render(items) {
+    list.innerHTML = items.map((d) => `
+      <article class="rounded-2xl border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div><h3 class="text-lg font-black text-slate-900">Concurso ${d.contest}</h3><p class="mt-1 text-sm text-slate-500">Sorteio de ${esc(d.date)}</p></div>
+          ${d.accumulated ? '<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-black text-amber-800">Acumulou</span>' : ''}
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">${d.numbers.map((n) => `<span class="number-ball">${String(n).padStart(2, '0')}</span>`).join('')}</div>
+        ${d.prizes.length ? `<details class="mt-4 border-t border-slate-100 pt-3"><summary class="cursor-pointer text-sm font-black text-green-700">Ver premiação</summary><div class="table-wrap"><table><thead><tr><th>Faixa</th><th>Ganhadores</th><th>Valor por aposta</th></tr></thead><tbody>${d.prizes.map((p) => `<tr><td>${esc(p.label)}</td><td>${p.winners.toLocaleString('pt-BR')}</td><td>${p.winners ? money(p.value) : '—'}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+      </article>`).join('');
+  }
+
+  function readCache() {
+    try {
+      const items = JSON.parse(localStorage.getItem(CACHE_KEY));
+      return Array.isArray(items) ? items : [];
+    } catch { return []; }
+  }
+
+  async function load() {
+    button.disabled = true;
+    error.classList.add('hidden');
+    status.textContent = 'Consultando resultados...';
+    const cached = readCache();
+    if (cached.length) render(cached);
+    const latest = await getContest();
+    if (!latest) {
+      status.textContent = cached.length ? 'Fontes indisponíveis • exibindo a última consulta salva' : 'Dados indisponíveis';
+      if (!cached.length) error.classList.remove('hidden');
+      button.disabled = false;
+      return;
+    }
+    const items = [latest];
+    for (let i = 1; i < TOTAL; i += 3) {
+      const batch = [];
+      for (let j = i; j < Math.min(i + 3, TOTAL); j++) batch.push(getContest(latest.contest - j));
+      items.push(...(await Promise.all(batch)).filter(Boolean));
+      if (!cached.length) render(items);
+    }
+    render(items);
+    status.textContent = items.length === TOTAL
+      ? `${TOTAL} concursos carregados`
+      : `${items.length} de ${TOTAL} concursos carregados • alguns não responderam`;
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(items)); } catch { /* sem armazenamento local */ }
+    button.disabled = false;
+  }
+
+  button.addEventListener('click', load);
+  load();
+})();
+  </script>
+</body>
+</html>
