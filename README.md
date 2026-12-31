@@ -31,6 +31,16 @@ Use esta pasta como **Build Path** do novo serviço:
 
 Porta interna: `80`.
 
+## Deploy no Moto G30 (Termux + Debian/PRoot)
+
+No Termux do celular, fora do Debian:
+
+```bash
+bash deploy/moto-g30/instalar.sh
+```
+
+O script publica o Lotofácil Pro em `127.0.0.1:8081` e o Mega-Sena Pro em `127.0.0.1:8082`, e cria a inicialização automática. Rodar de novo atualiza os dois sites. O acesso externo é feito por rotas do Cloudflare Tunnel para essas portas.
+
 ## Aviso
 
 Projeto independente, sem vínculo oficial com a Caixa Econômica Federal ou Loterias CAIXA. Resultados passados não garantem resultados futuros.
